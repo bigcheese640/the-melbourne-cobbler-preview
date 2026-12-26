@@ -9,7 +9,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-bottom: 72px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 400 1.125rem/1.5 Cabin, "Gill Sans", sans-serif; color: var(--black); background: var(--white); padding-bottom: 56px; }
+body { margin: 0; font: 400 1.125rem/1.5 Cabin, "Gill Sans", sans-serif; color: var(--black); background: var(--white); }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: Elsie, "Bodoni 72", serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
 p { margin: 0; }
@@ -72,9 +72,10 @@ blockquote { margin: 0; }
 .find a { display: inline-block; padding: 3px 0; overflow-wrap: anywhere; }
 .find iframe { border: 0; width: 100%; height: 340px; }
 
-footer { background: var(--sign); padding: 20px; font-size: 1rem; }
+footer { background: var(--sign); padding: 20px 20px 72px; font-size: 1rem; }
 
-.bar { position: fixed; inset: auto 0 0; background: var(--panel); color: var(--black); font-weight: 700; text-align: center; text-decoration: none; padding: 15px 12px; border-top: 2px solid var(--black); }
+/* Off the bottom edge and under 80% wide: iPhone Safari spreads a full-width bar's colour down behind its address pill */
+.bar { position: fixed; inset: auto 0 10px; width: max-content; margin: 0 auto; background: var(--panel); color: var(--black); font-size: 1rem; font-weight: 700; line-height: 24px; text-decoration: none; padding: 8px 16px; border: 2px solid var(--black); }
 
 @media (min-width: 700px) {
   .panes { grid-template-columns: repeat(6, 1fr); }
@@ -95,7 +96,7 @@ footer { background: var(--sign); padding: 20px; font-size: 1rem; }
   .kits-text, .k1 { grid-column: 1 / -1; }
 }
 @media (min-width: 900px) {
-  body { padding-bottom: 0; font-size: 1.1875rem; }
+  body { font-size: 1.1875rem; }
   .bar { display: none; }
   .preview, .fascia { padding-left: 40px; padding-right: 40px; }
   .front { display: grid; grid-template-columns: minmax(0, 8fr) minmax(360px, 5fr); }
